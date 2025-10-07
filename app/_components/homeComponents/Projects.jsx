@@ -1,11 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
-import "react-image-lightbox/style.css";
-import Lightbox from "react-image-lightbox";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import "react-image-lightbox/style.css";
 import { useEffect } from "react";
 
 // Temporary demo images — replace with yours
@@ -79,26 +76,6 @@ function ProjectGallery() {
         </div>
 
         {/* Lightbox */}
-        {isOpen && (
-          <Lightbox
-            mainSrc={images[photoIndex].src.src}
-            nextSrc={images[(photoIndex + 1) % images.length].src.src}
-            prevSrc={
-              images[(photoIndex + images.length - 1) % images.length].src.src
-            }
-            onCloseRequest={() => setIsOpen(false)}
-            onMovePrevRequest={() =>
-              setPhotoIndex(
-                (photoIndex + images.length - 1) % images.length
-              )
-            }
-            onMoveNextRequest={() =>
-              setPhotoIndex((photoIndex + 1) % images.length)
-            }
-            imageTitle={images[photoIndex].title}
-            imageCaption={images[photoIndex].location}
-          />
-        )}
       </div>
     </section>
   );
